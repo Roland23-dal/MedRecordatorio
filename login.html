@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedRecordatorio - Inicia sesión para gestionar medicamentos y citas médicas para adultos mayores.">
+  <title>Iniciar Sesión | MedRecordatorio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Personalizados Compartidos -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-auth">
+
+  <main class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 d-flex justify-content-center">
+
+        <!-- Tarjeta de Inicio de Sesión -->
+        <div class="tarjeta-login text-center" role="region" aria-labelledby="titulo-principal">
+          
+          <!-- Encabezado con símbolo de salud y título -->
+          <div class="icono-simbolo-salud" aria-hidden="true">
+            <i class="bi bi-plus-lg"></i>
+          </div>
+          
+          <h1 id="titulo-principal" class="titulo-login">MedRecordatorio</h1>
+          <p class="lema-login">Cuida tu salud, no olvides tu tratamiento</p>
+
+          <!-- Contenedor para alerta de error general -->
+          <div id="contenedor-alerta" class="d-none" aria-live="polite"></div>
+
+          <!-- Formulario de Login -->
+          <form id="formulario-login" class="text-start" novalidate>
+            
+            <!-- Campo: DNI o Usuario -->
+            <div class="mb-3">
+              <label for="input-usuario" class="etiqueta-formulario">DNI o usuario</label>
+              <input 
+                type="text" 
+                id="input-usuario" 
+                name="usuario" 
+                class="form-control campo-entrada" 
+                placeholder="Ej. 45871236 o admin"
+                autocomplete="username"
+                required
+                aria-describedby="error-usuario"
+              >
+              <div id="error-usuario" class="mensaje-error d-none" role="alert"></div>
+            </div>
+
+            <!-- Campo: Contraseña con toggle para ver/ocultar -->
+            <div class="mb-3">
+              <label for="input-clave" class="etiqueta-formulario">Contraseña</label>
+              <div class="input-grupo-clave">
+                <input 
+                  type="password" 
+                  id="input-clave" 
+                  name="clave" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ingresa tu contraseña"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="error-clave"
+                >
+                <button 
+                  type="button" 
+                  id="btn-toggle-clave" 
+                  class="btn-toggle-clave" 
+                  title="Mostrar u ocultar contraseña"
+                  aria-label="Mostrar contraseña"
+                >
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div id="error-clave" class="mensaje-error d-none" role="alert"></div>
+            </div>
+
+            <!-- Botón Grande de Ingresar -->
+            <div class="mt-4 mb-3">
+              <button type="submit" id="btn-ingresar" class="btn-principal">
+                <span>Ingresar</span>
+                <i class="bi bi-arrow-right-short fs-4" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Enlace de recuperación -->
+            <div class="text-center pt-2">
+              <a href="#" class="small text-decoration-none" onclick="alert('Función de recuperación: Contacta a tu centro de salud o cuidador para restablecer tu clave.'); return false;">
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+
+            <!-- Atajos rápidos para demostración y evaluación -->
+            <div class="credenciales-demo mt-4 text-center">
+              <div class="fw-semibold mb-2" style="color: var(--color-primario);">
+                <i class="bi bi-info-circle me-1"></i> Accesos rápidos de prueba (Clave: 1234):
+              </div>
+              <div class="d-flex flex-wrap justify-content-center gap-1">
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" style="font-size: 0.8rem;" onclick="rellenarCredencialDemo('admin', '1234')">
+                  Personal de Salud (admin)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" style="font-size: 0.8rem;" onclick="rellenarCredencialDemo('45871236', '1234')">
+                  Paciente (Rosa Quispe)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" style="font-size: 0.8rem;" onclick="rellenarCredencialDemo('cuidador', '1234')">
+                  Cuidador
+                </button>
+              </div>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica y Datos de MedRecordatorio -->
+  <script src="js/app.js"></script>
+</body>
+</html>

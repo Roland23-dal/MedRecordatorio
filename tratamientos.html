@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro de Tratamientos - MedRecordatorio: Configuración de posología, cálculo automático de horarios y tomas.">
+  <title>Registro de Tratamientos | MedRecordatorio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Personalizados Compartidos -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="vista-tratamientos-salud">
+
+  <div class="layout-dashboard">
+
+    <!-- ====================================================================
+         MENÚ LATERAL (Fijo en escritorio / Offcanvas en celular)
+         ==================================================================== -->
+    <div class="offcanvas-lg offcanvas-start sidebar-med" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasEtiqueta">
+      
+      <!-- Encabezado / Logo del Sistema -->
+      <a href="panel.html" class="sidebar-marca">
+        <div class="sidebar-marca-icono" aria-hidden="true">
+          <i class="bi bi-plus-lg"></i>
+        </div>
+        <div>
+          <div class="sidebar-marca-texto">MedRecordatorio</div>
+          <small class="text-white-50" style="font-size: 0.75rem;">Personal de Salud</small>
+        </div>
+      </a>
+
+      <!-- Botón cerrar para pantalla móvil dentro del offcanvas -->
+      <div class="d-lg-none px-3 pt-2 text-end">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Cerrar menú"></button>
+      </div>
+
+      <!-- Navegación Lateral -->
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <ul class="nav flex-column list-unstyled mb-0">
+          <li class="nav-item">
+            <a href="panel.html" class="sidebar-link">
+              <i class="bi bi-grid-1x2"></i>
+              <span>Panel</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pacientes.html" class="sidebar-link">
+              <i class="bi bi-people"></i>
+              <span>Pacientes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tratamientos.html" class="sidebar-link active" aria-current="page">
+              <i class="bi bi-capsule-fill"></i>
+              <span>Tratamientos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="citas.html" class="sidebar-link">
+              <i class="bi bi-calendar2-week"></i>
+              <span>Citas</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reportes.html" class="sidebar-link">
+              <i class="bi bi-bar-chart-line"></i>
+              <span>Reportes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="usuarios.html" class="sidebar-link">
+              <i class="bi bi-person-gear"></i>
+              <span>Usuarios</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Pie de menú lateral -->
+      <div class="p-3 border-top border-white border-opacity-10 text-white-50 small">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-shield-check text-white"></i>
+          <span>Sistema Seguro v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL
+         ==================================================================== -->
+    <div class="contenido-principal-con-sidebar d-flex flex-column flex-grow-1">
+
+      <!-- Barra Superior (Topbar) -->
+      <header class="topbar-med">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Botón de apertura de menú en móvil -->
+          <button 
+            class="btn btn-outline-secondary d-lg-none py-1 px-2 border-0" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#sidebarOffcanvas" 
+            aria-controls="sidebarOffcanvas"
+            aria-label="Abrir menú de navegación"
+          >
+            <i class="bi bi-list fs-3"></i>
+          </button>
+          
+          <h1 class="topbar-titulo">Registro de Tratamiento</h1>
+        </div>
+
+        <!-- Perfil y Enlace para Cerrar Sesión -->
+        <div class="topbar-usuario-info">
+          <div class="d-none d-sm-flex align-items-center gap-2">
+            <div class="avatar-med" aria-hidden="true">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="text-start">
+              <div id="usuario-nombre-topbar" class="fw-bold text-dark" style="font-size: 0.95rem;">Dr. Carlos Rivas</div>
+              <small class="text-muted" style="font-size: 0.8rem;">Médico Geriatra</small>
+            </div>
+          </div>
+
+          <a href="#" class="btn-cerrar-sesion accion-cerrar-sesion" role="button" title="Cerrar la sesión actual">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="d-none d-md-inline">Cerrar sesión</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Contenedor Principal: Diseño en 2 Columnas -->
+      <main class="container-fluid p-3 p-md-4">
+        
+        <div class="row g-4 mb-4">
+
+          <!-- ================================================================
+               COLUMNA IZQUIERDA: Formulario de Registro
+               ================================================================ -->
+          <div class="col-12 col-xl-7">
+            <div class="tarjeta-med h-100">
+              
+              <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
+                <span class="p-2 rounded-3 text-white" style="background-color: var(--color-primario);" aria-hidden="true">
+                  <i class="bi bi-pencil-square fs-5"></i>
+                </span>
+                <div>
+                  <h2 class="h5 fw-bold text-dark mb-0">Datos de la Prescripción</h2>
+                  <small class="text-muted">Completa los campos para planificar las tomas del paciente</small>
+                </div>
+              </div>
+
+              <form id="form-registro-tratamiento" novalidate>
+                
+                <div class="row g-3">
+                  
+                  <!-- Paciente (Lista desplegable con los pacientes de ejemplo) -->
+                  <div class="col-12">
+                    <label for="tratamiento-paciente" class="etiqueta-formulario">
+                      Paciente <span class="text-danger">*</span>
+                    </label>
+                    <select id="tratamiento-paciente" class="form-select campo-entrada" required>
+                      <!-- Poblado dinámicamente con los pacientes de ejemplo -->
+                    </select>
+                    <div id="error-tratamiento-paciente" class="mensaje-error d-none"></div>
+                  </div>
+
+                  <!-- Medicamento -->
+                  <div class="col-12 col-md-7">
+                    <label for="tratamiento-medicamento" class="etiqueta-formulario">
+                      Medicamento <span class="text-danger">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="tratamiento-medicamento" 
+                      class="form-control campo-entrada" 
+                      placeholder="Ej. Losartán 50 mg o Metformina 850 mg" 
+                      required
+                    >
+                    <div id="error-tratamiento-medicamento" class="mensaje-error d-none"></div>
+                  </div>
+
+                  <!-- Dosis -->
+                  <div class="col-12 col-md-5">
+                    <label for="tratamiento-dosis" class="etiqueta-formulario">
+                      Dosis <span class="text-danger">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="tratamiento-dosis" 
+                      class="form-control campo-entrada" 
+                      placeholder="Ej. 1 tableta, 20 mg, 5 ml" 
+                      required
+                    >
+                    <div id="error-tratamiento-dosis" class="mensaje-error d-none"></div>
+                  </div>
+
+                  <!-- Frecuencia -->
+                  <div class="col-12 col-md-6">
+                    <label for="tratamiento-frecuencia" class="etiqueta-formulario">
+                      Frecuencia <span class="text-danger">*</span>
+                    </label>
+                    <select id="tratamiento-frecuencia" class="form-select campo-entrada" required>
+                      <option value="Cada 24 horas" selected>Cada 24 horas (1 toma/día)</option>
+                      <option value="Cada 12 horas">Cada 12 horas (2 tomas/día)</option>
+                      <option value="3 veces al día">3 veces al día (3 tomas/día)</option>
+                      <option value="Cada 6 horas">Cada 6 horas (4 tomas/día)</option>
+                    </select>
+                  </div>
+
+                  <!-- Hora de la primera toma -->
+                  <div class="col-12 col-md-6">
+                    <label for="tratamiento-hora-inicio" class="etiqueta-formulario">
+                      Hora de la primera toma <span class="text-danger">*</span>
+                    </label>
+                    <input 
+                      type="time" 
+                      id="tratamiento-hora-inicio" 
+                      class="form-control campo-entrada" 
+                      value="08:00" 
+                      required
+                    >
+                    <div id="error-tratamiento-hora" class="mensaje-error d-none"></div>
+                  </div>
+
+                  <!-- Duración (número de días con opción continuo) -->
+                  <div class="col-12">
+                    <div class="p-3 bg-light rounded-3 border">
+                      <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+                        <label for="tratamiento-duracion" class="etiqueta-formulario mb-0">
+                          Duración del tratamiento <span class="text-danger">*</span>
+                        </label>
+                        <div class="form-check form-switch mb-0">
+                          <input class="form-check-input" type="checkbox" id="tratamiento-continuo" role="switch">
+                          <label class="form-check-label fw-semibold text-dark small" for="tratamiento-continuo">
+                            Tratamiento continuo (crónico)
+                          </label>
+                        </div>
+                      </div>
+                      
+                      <div class="input-group">
+                        <input 
+                          type="number" 
+                          id="tratamiento-duracion" 
+                          class="form-control campo-entrada" 
+                          value="7" 
+                          min="1" 
+                          max="365"
+                          placeholder="Número de días"
+                        >
+                        <span class="input-group-text bg-white text-muted">días</span>
+                      </div>
+                      <div id="error-tratamiento-duracion" class="mensaje-error d-none"></div>
+                    </div>
+                  </div>
+
+                  <!-- Indicaciones -->
+                  <div class="col-12">
+                    <label for="tratamiento-indicaciones" class="etiqueta-formulario">Indicaciones adicionales</label>
+                    <input 
+                      type="text" 
+                      id="tratamiento-indicaciones" 
+                      class="form-control campo-entrada" 
+                      placeholder="Ej. Con alimentos, en ayunas, tomar con medio vaso de agua"
+                    >
+                  </div>
+
+                  <!-- Botones de Acción -->
+                  <div class="col-12 pt-3 border-top d-flex gap-2">
+                    <button type="submit" id="btn-guardar-tratamiento" class="btn-verde px-4 py-2">
+                      <i class="bi bi-check-circle-fill fs-5"></i>
+                      <span>Guardar tratamiento</span>
+                    </button>
+                    <button type="button" id="btn-cancelar-tratamiento" class="btn btn-secondary px-4 py-2" style="border-radius: var(--radio-borde-boton);">
+                      Cancelar
+                    </button>
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+          <!-- ================================================================
+               COLUMNA DERECHA: Horarios Generados y Reglas de Notificación
+               ================================================================ -->
+          <div class="col-12 col-xl-5">
+            <div class="tarjeta-med h-100 d-flex flex-column justify-content-between">
+              
+              <div>
+                <!-- Encabezado de la tarjeta derecha -->
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-3">
+                  <span class="p-2 rounded-3 text-white" style="background-color: var(--color-secundario);" aria-hidden="true">
+                    <i class="bi bi-clock-history fs-5"></i>
+                  </span>
+                  <div>
+                    <h2 class="h5 fw-bold text-dark mb-0">Horarios Generados</h2>
+                    <small class="text-muted">Cálculo dinámico automático según posología</small>
+                  </div>
+                </div>
+
+                <!-- Chips con las horas de toma calculadas en tiempo real -->
+                <div class="mb-3">
+                  <div class="small fw-bold text-uppercase text-secondary mb-2">
+                    <i class="bi bi-stars me-1 text-warning"></i> Horas de toma en el día:
+                  </div>
+                  
+                  <div id="contenedor-chips-horarios" class="contenedor-chips-horarios" aria-live="polite">
+                    <!-- Chips generados en tiempo real por JavaScript -->
+                  </div>
+                </div>
+
+                <!-- Resumen de tomas a generar -->
+                <div class="caja-resumen-tomas">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="small text-muted text-uppercase fw-semibold">Tomas a generar</div>
+                      <div id="texto-total-tomas" class="tomas-contador-grande">7 tomas</div>
+                    </div>
+                    <div class="kpi-icono kpi-icono-primario rounded-circle" style="width: 48px; height: 48px;">
+                      <i class="bi bi-calendar-check fs-4"></i>
+                    </div>
+                  </div>
+                  <div class="small text-muted mt-2 border-top pt-2">
+                    <i class="bi bi-info-circle me-1"></i> Se multiplicará la frecuencia diaria por la duración estipulada.
+                  </div>
+                </div>
+
+                <!-- Configuración de Notificaciones y Tolerancia -->
+                <div class="p-3 bg-light rounded-3 border mb-3">
+                  <div class="small fw-bold text-uppercase text-secondary mb-3">
+                    <i class="bi bi-bell-fill me-1 text-primary"></i> Alertas y Notificaciones
+                  </div>
+
+                  <!-- Casilla 1: Enviar recordatorio al paciente (marcada por defecto) -->
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="check-recordatorio-paciente" checked>
+                    <label class="form-check-label text-dark fw-medium" for="check-recordatorio-paciente">
+                      Enviar recordatorio al paciente
+                    </label>
+                  </div>
+
+                  <!-- Casilla 2: Notificar al cuidador si omite la dosis (marcada por defecto) -->
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="check-notificar-cuidador" checked>
+                    <label class="form-check-label text-dark fw-medium" for="check-notificar-cuidador">
+                      Notificar al cuidador si omite la dosis
+                    </label>
+                  </div>
+
+                  <!-- Tolerancia antes de marcar como omitida -->
+                  <div class="pt-2 border-top">
+                    <label for="tratamiento-tolerancia" class="etiqueta-formulario small mb-1">
+                      Tolerancia antes de marcar como omitida:
+                    </label>
+                    <div class="input-group input-group-sm">
+                      <input 
+                        type="number" 
+                        id="tratamiento-tolerancia" 
+                        class="form-control" 
+                        value="30" 
+                        min="5" 
+                        max="120"
+                        step="5"
+                      >
+                      <span class="input-group-text bg-white text-muted">minutos</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Indicador de estado del algoritmo -->
+              <div class="p-2 rounded-2 bg-success bg-opacity-10 text-success small text-center fw-medium border border-success border-opacity-25">
+                <i class="bi bi-shield-check me-1"></i> Planificación lista para sincronizar con la agenda
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================================================================
+             TABLA DE TRATAMIENTOS REGISTRADOS EN LA SESIÓN
+             ================================================================ -->
+        <section class="tarjeta-med p-0 overflow-hidden" aria-labelledby="titulo-tabla-tratamientos">
+          
+          <div class="p-3 p-md-4 border-bottom bg-light d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+              <h3 id="titulo-tabla-tratamientos" class="h5 fw-bold text-dark mb-0">Tratamientos Registrados en la Sesión</h3>
+              <small class="text-muted">Prescripciones activadas listas para monitoreo y alertas automáticas</small>
+            </div>
+            <span id="total-tratamientos-registrados" class="badge rounded-pill bg-white text-dark border px-3 py-2 fw-semibold">
+              3 tratamientos
+            </span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table tabla-med table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">Medicamento</th>
+                  <th scope="col">Dosis</th>
+                  <th scope="col">Frecuencia</th>
+                  <th scope="col">Primera toma</th>
+                  <th scope="col">Duración</th>
+                  <th scope="col">Tomas</th>
+                  <th scope="col" class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-tratamientos-cuerpo">
+                <!-- Generado dinámicamente con JavaScript desde LISTA_TRATAMIENTOS_REGISTRADOS -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: VER TOMAS GENERADAS DEL TRATAMIENTO
+       ==================================================================== -->
+  <div class="modal fade" id="modal-ver-tomas-generadas" tabindex="-1" aria-labelledby="modal-tomas-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med">
+          <div>
+            <h2 class="modal-titulo-med mb-0" id="modal-tomas-titulo">
+              <i class="bi bi-calendar2-check-fill me-2"></i>Tomas Programadas
+            </h2>
+            <div id="modal-tomas-paciente" class="small text-muted mt-1">Rosa Quispe - Losartán 50 mg</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="small fw-bold text-secondary text-uppercase">Cronograma de Ingesta</div>
+            <span id="modal-tomas-total" class="badge bg-secondary-subtle text-dark border">30 tomas</span>
+          </div>
+
+          <div id="modal-lista-tomas-generadas" class="row g-2">
+            <!-- Cargado dinámicamente con los objetos { fecha, hora, estado: PENDIENTE } generados por generarTomas() -->
+          </div>
+        </div>
+
+        <div class="modal-footer bg-light p-3">
+          <button type="button" class="btn btn-secondary px-4 py-2" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica y Datos Compartidos de MedRecordatorio -->
+  <script src="js/app.js"></script>
+</body>
+</html>

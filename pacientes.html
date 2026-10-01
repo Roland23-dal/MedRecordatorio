@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestión de Pacientes - MedRecordatorio: Registro, edición, seguimiento de tratamientos y adherencia médica.">
+  <title>Gestión de Pacientes | MedRecordatorio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Personalizados Compartidos -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="vista-pacientes-salud">
+
+  <div class="layout-dashboard">
+
+    <!-- ====================================================================
+         MENÚ LATERAL (Fijo en escritorio / Offcanvas en celular)
+         ==================================================================== -->
+    <div class="offcanvas-lg offcanvas-start sidebar-med" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasEtiqueta">
+      
+      <!-- Encabezado / Logo del Sistema -->
+      <a href="panel.html" class="sidebar-marca">
+        <div class="sidebar-marca-icono" aria-hidden="true">
+          <i class="bi bi-plus-lg"></i>
+        </div>
+        <div>
+          <div class="sidebar-marca-texto">MedRecordatorio</div>
+          <small class="text-white-50" style="font-size: 0.75rem;">Personal de Salud</small>
+        </div>
+      </a>
+
+      <!-- Botón cerrar para pantalla móvil dentro del offcanvas -->
+      <div class="d-lg-none px-3 pt-2 text-end">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Cerrar menú"></button>
+      </div>
+
+      <!-- Navegación Lateral -->
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <ul class="nav flex-column list-unstyled mb-0">
+          <li class="nav-item">
+            <a href="panel.html" class="sidebar-link">
+              <i class="bi bi-grid-1x2"></i>
+              <span>Panel</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pacientes.html" class="sidebar-link active" aria-current="page">
+              <i class="bi bi-people-fill"></i>
+              <span>Pacientes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tratamientos.html" class="sidebar-link">
+              <i class="bi bi-capsule"></i>
+              <span>Tratamientos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="citas.html" class="sidebar-link">
+              <i class="bi bi-calendar2-week"></i>
+              <span>Citas</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reportes.html" class="sidebar-link">
+              <i class="bi bi-bar-chart-line"></i>
+              <span>Reportes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="usuarios.html" class="sidebar-link">
+              <i class="bi bi-person-gear"></i>
+              <span>Usuarios</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Pie de menú lateral -->
+      <div class="p-3 border-top border-white border-opacity-10 text-white-50 small">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-shield-check text-white"></i>
+          <span>Sistema Seguro v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL
+         ==================================================================== -->
+    <div class="contenido-principal-con-sidebar d-flex flex-column flex-grow-1">
+
+      <!-- Barra Superior (Topbar) -->
+      <header class="topbar-med">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Botón de apertura de menú en móvil -->
+          <button 
+            class="btn btn-outline-secondary d-lg-none py-1 px-2 border-0" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#sidebarOffcanvas" 
+            aria-controls="sidebarOffcanvas"
+            aria-label="Abrir menú de navegación"
+          >
+            <i class="bi bi-list fs-3"></i>
+          </button>
+          
+          <h1 class="topbar-titulo">Pacientes</h1>
+        </div>
+
+        <!-- Perfil y Enlace para Cerrar Sesión -->
+        <div class="topbar-usuario-info">
+          <div class="d-none d-sm-flex align-items-center gap-2">
+            <div class="avatar-med" aria-hidden="true">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="text-start">
+              <div id="usuario-nombre-topbar" class="fw-bold text-dark" style="font-size: 0.95rem;">Dr. Carlos Rivas</div>
+              <small class="text-muted" style="font-size: 0.8rem;">Médico Geriatra</small>
+            </div>
+          </div>
+
+          <a href="#" class="btn-cerrar-sesion accion-cerrar-sesion" role="button" title="Cerrar la sesión actual">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="d-none d-md-inline">Cerrar sesión</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Contenedor Principal de Gestión de Pacientes -->
+      <main class="container-fluid p-3 p-md-4">
+
+        <!-- Fila de Herramientas: Buscador, Filtro de Diagnóstico y Botón Nuevo -->
+        <section class="barra-herramientas" aria-label="Herramientas de filtrado y acciones">
+          <div class="row g-3 align-items-center">
+            
+            <!-- Buscador en tiempo real por DNI o Nombre -->
+            <div class="col-12 col-md-5 col-lg-5">
+              <div class="contenedor-busqueda">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input 
+                  type="text" 
+                  id="input-busqueda-paciente" 
+                  class="form-control campo-entrada" 
+                  placeholder="Buscar por DNI o nombre del paciente..."
+                  aria-label="Buscar paciente por DNI o nombre"
+                >
+              </div>
+            </div>
+
+            <!-- Selector de Diagnóstico -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+              <div class="d-flex align-items-center gap-2">
+                <label for="select-filtro-diagnostico" class="fw-semibold text-nowrap text-secondary mb-0" style="font-size: 0.95rem;">
+                  Diagnóstico:
+                </label>
+                <select id="select-filtro-diagnostico" class="form-select campo-entrada" aria-label="Filtrar por diagnóstico">
+                  <option value="Todos" selected>Todos</option>
+                  <option value="HTA">HTA (Hipertensión)</option>
+                  <option value="DM2">DM2 (Diabetes)</option>
+                  <option value="Dislipidemia">Dislipidemia</option>
+                  <option value="Otros">Otros</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Botón verde "+ Nuevo paciente" -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3 text-sm-end">
+              <button type="button" id="btn-nuevo-paciente" class="btn-verde w-100 w-sm-auto justify-content-center">
+                <i class="bi bi-plus-lg fs-5"></i>
+                <span>+ Nuevo paciente</span>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Tabla de Pacientes -->
+        <section class="tabla-pacientes-contenedor" aria-label="Listado de pacientes">
+          <div class="table-responsive">
+            <table class="table tabla-med table-hover align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">DNI</th>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">Edad</th>
+                  <th scope="col">Diagnóstico</th>
+                  <th scope="col">Cuidador</th>
+                  <th scope="col">Adherencia</th>
+                  <th scope="col" class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-pacientes-cuerpo">
+                <!-- Generado dinámicamente con JavaScript desde LISTA_PACIENTES_GESTION -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pie de Tabla: Contador de registros y Paginación (8 por página) -->
+          <div class="p-3 border-top d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 bg-white">
+            <div id="info-paginacion-registros" class="small text-muted fw-medium">
+              Cargando registros...
+            </div>
+            
+            <nav aria-label="Paginación de pacientes">
+              <ul id="contenedor-paginacion" class="pagination paginacion-med mb-0 justify-content-center">
+                <!-- Botones de paginación generados dinámicamente -->
+              </ul>
+            </nav>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 1: FORMULARIO PACIENTE (NUEVO / EDITAR)
+       ==================================================================== -->
+  <div class="modal fade" id="modal-paciente-form" tabindex="-1" aria-labelledby="modal-paciente-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med">
+          <h2 class="modal-titulo-med" id="modal-paciente-titulo">
+            <i class="bi bi-person-plus-fill me-2"></i>Nuevo Paciente
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <form id="form-paciente" novalidate>
+          <div class="modal-body p-4">
+            
+            <!-- Campo oculto para ID (modo edición) -->
+            <input type="hidden" id="paciente-id" value="">
+
+            <div class="row g-3">
+              
+              <div class="col-12">
+                <h3 class="h6 fw-bold text-uppercase text-secondary border-bottom pb-2 mb-3">
+                  <i class="bi bi-person-vcard me-1"></i> Información del Paciente
+                </h3>
+              </div>
+
+              <!-- DNI (8 dígitos) -->
+              <div class="col-12 col-md-4">
+                <label for="paciente-dni" class="etiqueta-formulario">DNI (8 dígitos) <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  id="paciente-dni" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. 45871236" 
+                  maxlength="8" 
+                  required
+                >
+                <div id="error-paciente-dni" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Nombres y Apellidos -->
+              <div class="col-12 col-md-8">
+                <label for="paciente-nombre" class="etiqueta-formulario">Nombres y Apellidos <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  id="paciente-nombre" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. Rosa Quispe" 
+                  required
+                >
+                <div id="error-paciente-nombre" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Fecha de Nacimiento -->
+              <div class="col-12 col-md-4">
+                <label for="paciente-nacimiento" class="etiqueta-formulario">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                <input 
+                  type="date" 
+                  id="paciente-nacimiento" 
+                  class="form-control campo-entrada" 
+                  required
+                >
+                <div id="error-paciente-nacimiento" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Diagnóstico -->
+              <div class="col-12 col-md-4">
+                <label for="paciente-diagnostico" class="etiqueta-formulario">Diagnóstico <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  id="paciente-diagnostico" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. HTA y DM2" 
+                  required
+                >
+                <div id="error-paciente-diagnostico" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Teléfono del Paciente -->
+              <div class="col-12 col-md-4">
+                <label for="paciente-telefono" class="etiqueta-formulario">Teléfono Celular <span class="text-danger">*</span></label>
+                <input 
+                  type="tel" 
+                  id="paciente-telefono" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. 987654321" 
+                  maxlength="9" 
+                  required
+                >
+                <div id="error-paciente-telefono" class="mensaje-error d-none"></div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <h3 class="h6 fw-bold text-uppercase text-secondary border-bottom pb-2 mb-3">
+                  <i class="bi bi-people me-1"></i> Información del Cuidador Responsable
+                </h3>
+              </div>
+
+              <!-- Nombre del Cuidador -->
+              <div class="col-12 col-md-5">
+                <label for="paciente-cuidador-nombre" class="etiqueta-formulario">Nombre del Cuidador <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  id="paciente-cuidador-nombre" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. Luis Quispe" 
+                  required
+                >
+                <div id="error-paciente-cuidador-nombre" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Parentesco -->
+              <div class="col-12 col-md-3">
+                <label for="paciente-cuidador-parentesco" class="etiqueta-formulario">Parentesco <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  id="paciente-cuidador-parentesco" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. Hijo, Esposa" 
+                  required
+                >
+                <div id="error-paciente-cuidador-parentesco" class="mensaje-error d-none"></div>
+              </div>
+
+              <!-- Teléfono del Cuidador -->
+              <div class="col-12 col-md-4">
+                <label for="paciente-cuidador-telefono" class="etiqueta-formulario">Teléfono del Cuidador <span class="text-danger">*</span></label>
+                <input 
+                  type="tel" 
+                  id="paciente-cuidador-telefono" 
+                  class="form-control campo-entrada" 
+                  placeholder="Ej. 987112233" 
+                  maxlength="9" 
+                  required
+                >
+                <div id="error-paciente-cuidador-telefono" class="mensaje-error d-none"></div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="modal-footer bg-light p-3">
+            <button type="button" class="btn btn-secondary px-4 py-2" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn-principal px-4 py-2 w-auto">
+              <i class="bi bi-check2-circle fs-5"></i>
+              <span>Guardar paciente</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: DETALLE DEL PACIENTE Y TRATAMIENTOS ("Ver")
+       ==================================================================== -->
+  <div class="modal fade" id="modal-paciente-detalle" tabindex="-1" aria-labelledby="modal-detalle-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med">
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-med" style="width: 48px; height: 48px; font-size: 1.25rem;">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div>
+              <h2 class="modal-titulo-med mb-0" id="detalle-nombre">Rosa Quispe</h2>
+              <small class="text-muted">Ficha Médica y Tratamientos Activos</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="text-secondary small fw-bold text-uppercase mb-2">Datos Personales</div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                  <span class="text-muted">DNI:</span>
+                  <span class="fw-bold" id="detalle-dni">45871236</span>
+                </div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                  <span class="text-muted">Edad:</span>
+                  <span class="fw-bold" id="detalle-edad">72 años</span>
+                </div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                  <span class="text-muted">Fecha de Nacimiento:</span>
+                  <span class="fw-medium" id="detalle-nacimiento">12/04/1954</span>
+                </div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                  <span class="text-muted">Celular:</span>
+                  <span class="fw-medium" id="detalle-telefono">987654321</span>
+                </div>
+                <div class="d-flex justify-content-between py-1">
+                  <span class="text-muted">Diagnóstico:</span>
+                  <span class="badge bg-secondary-subtle text-dark border" id="detalle-diagnostico">HTA y DM2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 bg-light border h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="text-secondary small fw-bold text-uppercase mb-2">Cuidador y Adherencia</div>
+                  <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Nombre Cuidador:</span>
+                    <span class="fw-bold" id="detalle-cuidador-nombre">Luis Quispe</span>
+                  </div>
+                  <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Parentesco:</span>
+                    <span class="fw-medium" id="detalle-cuidador-parentesco">Hijo</span>
+                  </div>
+                  <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Contacto Cuidador:</span>
+                    <span class="fw-medium" id="detalle-cuidador-telefono">987112233</span>
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between">
+                  <span class="fw-semibold text-dark">Adherencia General:</span>
+                  <div id="detalle-adherencia-badge"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tratamientos Actuales -->
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="h6 fw-bold text-uppercase text-secondary mb-0">
+                <i class="bi bi-capsule-pill me-1 text-primary"></i> Tratamientos Médicos Actuales
+              </h3>
+            </div>
+            
+            <ul id="detalle-lista-tratamientos" class="list-unstyled mb-0 rounded-3 border p-2 bg-white">
+              <!-- Cargado dinámicamente con medicamentos de ejemplo -->
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="modal-footer bg-light p-3">
+          <button type="button" class="btn btn-secondary px-4 py-2" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 3: CONFIRMACIÓN ANTES DE ELIMINAR
+       ==================================================================== -->
+  <div class="modal fade" id="modal-confirmar-eliminar" tabindex="-1" aria-labelledby="modal-eliminar-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-med">
+        <div class="modal-body p-4 text-center">
+          <div class="p-3 rounded-circle bg-danger bg-opacity-10 text-danger d-inline-flex mb-3">
+            <i class="bi bi-trash3-fill fs-1"></i>
+          </div>
+          <h2 class="h5 fw-bold text-dark mb-2" id="modal-eliminar-titulo">¿Confirmas la eliminación del paciente?</h2>
+          <p class="text-muted mb-3" style="font-size: 0.95rem;">
+            Estás a punto de eliminar a <strong id="eliminar-nombre-paciente" class="text-dark"></strong>. Esta acción retirará su historial y tratamientos del sistema en memoria.
+          </p>
+          <div class="d-flex justify-content-center gap-2 mt-4">
+            <button type="button" class="btn btn-secondary px-4 py-2" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" id="btn-confirmar-eliminar" class="btn btn-danger px-4 py-2 fw-semibold">
+              <i class="bi bi-trash me-1"></i> Eliminar definitivamente
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica y Datos Compartidos de MedRecordatorio -->
+  <script src="js/app.js"></script>
+</body>
+</html>

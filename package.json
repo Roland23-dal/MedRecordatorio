@@ -1,0 +1,11 @@
+{
+  "name": "medrecordatorio",
+  "version": "1.0.0",
+  "description": "Sistema web para recordar medicamentos y citas médicas a adultos mayores con seguimiento para cuidadores y personal de salud.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["salud", "adulto-mayor", "recordatorio", "medicamentos"],
+  "author": "MedRecordatorio",
+  "license": "MIT"
+}

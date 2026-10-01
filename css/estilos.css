@@ -1,0 +1,1166 @@
+/* ==========================================================================
+   MedRecordatorio - Hoja de Estilos Compartida (css/estilos.css)
+   Sistema de recordatorio de medicamentos y citas médicas
+   ========================================================================== */
+
+/* Variables de Paleta de Colores y Tipografía */
+:root {
+  --color-primario: #0F5E63;
+  --color-primario-hover: #0b494d;
+  --color-primario-claro: rgba(15, 94, 99, 0.12);
+  --color-secundario: #1A9AA0;
+  --color-secundario-hover: #157e83;
+  --color-secundario-claro: rgba(26, 154, 160, 0.15);
+  --color-fondo-claro: #DDF1F0;
+  --color-exito: #2E8B57;
+  --color-exito-hover: #246d44;
+  --color-exito-claro: rgba(46, 139, 87, 0.12);
+  --color-advertencia: #D99A00;
+  --color-advertencia-claro: rgba(217, 154, 0, 0.12);
+  --color-peligro: #C0392B;
+  --color-peligro-hover: #962d22;
+  --color-peligro-claro: rgba(192, 57, 43, 0.12);
+  --color-gris: #6B7280;
+  --color-gris-claro: #F3F4F6;
+  --color-gris-borde: #E5E7EB;
+  --color-fondo-pagina: #F5F8F8;
+  --color-blanco: #FFFFFF;
+  --color-texto-principal: #111827;
+  --color-texto-secundario: #4B5563;
+
+  /* Tipografía y accesibilidad */
+  --fuente-principal: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --tamano-letra-base: 16px;
+  --radio-borde-tarjeta: 1rem;
+  --radio-borde-boton: 0.75rem;
+  --radio-borde-campo: 0.65rem;
+
+  /* Sombras suaves */
+  --sombra-suave: 0 2px 10px rgba(15, 94, 99, 0.05);
+  --sombra-tarjeta: 0 6px 20px rgba(15, 94, 99, 0.08);
+  --sombra-elevada: 0 15px 35px rgba(15, 94, 99, 0.12);
+}
+
+/* Reglas Generales */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  font-size: var(--tamano-letra-base);
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-pagina);
+  min-height: 100vh;
+  margin: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Enlaces */
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+a:hover, a:focus {
+  color: var(--color-secundario);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   PANTALLAS DE AUTENTICACIÓN (login.html)
+   ========================================================================== */
+body.bg-auth {
+  background-color: var(--color-fondo-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.tarjeta-login {
+  background-color: var(--color-blanco);
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radio-borde-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+  border: 1px solid rgba(15, 94, 99, 0.08);
+  padding: 2.25rem 2rem;
+  margin: auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icono-simbolo-salud {
+  width: 72px;
+  height: 72px;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0 auto 1rem auto;
+  box-shadow: 0 6px 16px rgba(15, 94, 99, 0.3);
+  user-select: none;
+}
+
+.titulo-login {
+  color: var(--color-primario);
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.35rem;
+}
+
+.lema-login {
+  color: var(--color-texto-secundario);
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 1.75rem;
+  font-weight: 400;
+}
+
+.etiqueta-formulario {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-texto-principal);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.campo-entrada {
+  height: 50px;
+  font-size: 1rem;
+  border-radius: var(--radio-borde-campo);
+  border: 1.5px solid var(--color-gris-borde);
+  padding: 0.75rem 1rem;
+  color: var(--color-texto-principal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--color-blanco);
+}
+
+.campo-entrada:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 4px rgba(26, 154, 160, 0.18);
+  outline: none;
+}
+
+.campo-entrada.is-invalid {
+  border-color: var(--color-peligro);
+  background-image: none;
+}
+
+.campo-entrada.is-invalid:focus {
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.15);
+}
+
+.input-grupo-clave {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.input-grupo-clave .campo-entrada {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.btn-toggle-clave {
+  border-top-right-radius: var(--radio-borde-campo) !important;
+  border-bottom-right-radius: var(--radio-borde-campo) !important;
+  border: 1.5px solid var(--color-gris-borde);
+  border-left: none;
+  background-color: var(--color-blanco);
+  color: var(--color-gris);
+  padding: 0 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  font-size: 1.25rem;
+}
+
+.input-grupo-clave:focus-within .btn-toggle-clave,
+.input-grupo-clave:focus-within .campo-entrada {
+  border-color: var(--color-secundario);
+}
+
+.btn-toggle-clave:hover {
+  color: var(--color-primario);
+  background-color: var(--color-fondo-pagina);
+}
+
+.mensaje-error {
+  color: var(--color-peligro);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-principal {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radio-borde-boton);
+  border: none;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(15, 94, 99, 0.25);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-principal:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-blanco);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 94, 99, 0.3);
+}
+
+.btn-principal:active {
+  transform: translateY(0);
+}
+
+.btn-principal:disabled {
+  background-color: var(--color-gris);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-verde {
+  background-color: var(--color-exito);
+  color: var(--color-blanco);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radio-borde-boton);
+  padding: 0.65rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(46, 139, 87, 0.2);
+}
+
+.btn-verde:hover {
+  background-color: var(--color-exito-hover);
+  color: var(--color-blanco);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(46, 139, 87, 0.3);
+}
+
+.alerta-med {
+  border-radius: var(--radio-borde-campo);
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.alerta-peligro {
+  background-color: #FDE8E8;
+  color: var(--color-peligro);
+  border: 1px solid #F8B4B4;
+}
+
+.alerta-info {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  border: 1px solid #B8E4E2;
+}
+
+.credenciales-demo {
+  background-color: #F8FAFA;
+  border: 1px dashed var(--color-secundario);
+  border-radius: var(--radio-borde-campo);
+  padding: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+/* ==========================================================================
+   ESTRUCTURA DEL PANEL DE PERSONAL DE SALUD (panel.html, pacientes.html)
+   ========================================================================== */
+
+.layout-dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar-med,
+.offcanvas-lg.sidebar-med {
+  background-color: var(--color-primario) !important;
+  --bs-offcanvas-bg: var(--color-primario) !important;
+  color: var(--color-blanco);
+  width: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  z-index: 1040;
+}
+
+@media (min-width: 992px) {
+  .sidebar-med,
+  .offcanvas-lg.sidebar-med {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: var(--color-primario) !important;
+  }
+
+  .contenido-principal-con-sidebar {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+  }
+}
+
+.sidebar-marca {
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none !important;
+}
+
+.sidebar-marca-icono {
+  width: 42px;
+  height: 42px;
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-marca-texto {
+  color: var(--color-blanco);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.sidebar-nav {
+  padding: 1rem 0.75rem;
+  flex-grow: 1;
+}
+
+.sidebar-nav .nav-item {
+  margin-bottom: 0.35rem;
+}
+
+.sidebar-link {
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.sidebar-link i {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-blanco);
+}
+
+.sidebar-link:hover i {
+  color: var(--color-blanco);
+}
+
+.sidebar-link.active {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-link.active i {
+  color: var(--color-blanco);
+}
+
+/* Topbar */
+.topbar-med {
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-gris-borde);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  box-shadow: var(--sombra-suave);
+}
+
+.topbar-titulo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin: 0;
+}
+
+.topbar-usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar-med {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.btn-cerrar-sesion {
+  color: var(--color-peligro);
+  background: transparent;
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.btn-cerrar-sesion:hover {
+  background-color: #FDE8E8;
+  color: var(--color-peligro);
+  border-color: var(--color-peligro);
+}
+
+/* Tarjetas Generales */
+.tarjeta-med {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde-tarjeta);
+  border: 1px solid var(--color-gris-borde);
+  box-shadow: var(--sombra-suave);
+  padding: 1.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-med:hover {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* KPI Cards */
+.tarjeta-kpi {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde-tarjeta);
+  border: 1px solid var(--color-gris-borde);
+  border-left-width: 6px !important;
+  box-shadow: var(--sombra-suave);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.kpi-borde-primario { border-left-color: var(--color-primario) !important; }
+.kpi-borde-exito { border-left-color: var(--color-exito) !important; }
+.kpi-borde-peligro { border-left-color: var(--color-peligro) !important; }
+.kpi-borde-advertencia { border-left-color: var(--color-advertencia) !important; }
+
+.kpi-icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.kpi-icono-primario { background-color: var(--color-fondo-claro); color: var(--color-primario); }
+.kpi-icono-exito { background-color: var(--color-exito-claro); color: var(--color-exito); }
+.kpi-icono-peligro { background-color: var(--color-peligro-claro); color: var(--color-peligro); }
+.kpi-icono-advertencia { background-color: var(--color-advertencia-claro); color: var(--color-advertencia); }
+
+.kpi-titulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpi-valor {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+  line-height: 1;
+}
+
+/* Gráfico de dona con texto central */
+.contenedor-dona {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.centro-dona-texto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.centro-dona-porcentaje {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-primario);
+  line-height: 1;
+}
+
+.centro-dona-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* Listas */
+.lista-item-med {
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--color-gris-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lista-item-med:last-child {
+  border-bottom: none;
+}
+
+.badge-hora {
+  background-color: #F3F4F6;
+  color: var(--color-texto-principal);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gris-borde);
+  white-space: nowrap;
+}
+
+.badge-omitida {
+  background-color: var(--color-peligro-claro);
+  color: var(--color-peligro);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  white-space: nowrap;
+}
+
+.badge-cita {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(15, 94, 99, 0.2);
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .border-end-lg {
+    border-right: 1px solid var(--color-gris-borde) !important;
+    border-bottom: none !important;
+  }
+}
+
+/* ==========================================================================
+   ESTILOS PARA REGISTRO DE TRATAMIENTOS (tratamientos.html)
+   ========================================================================== */
+
+.contenedor-chips-horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.chip-horario {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  border: 1.5px solid rgba(15, 94, 99, 0.25);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 6px rgba(15, 94, 99, 0.08);
+  transition: all 0.2s ease;
+}
+
+.chip-horario i {
+  color: var(--color-secundario);
+  font-size: 1rem;
+}
+
+.chip-horario:hover {
+  transform: translateY(-2px);
+  background-color: #c9ebe9;
+}
+
+.caja-resumen-tomas {
+  background-color: #F8FAFA;
+  border: 1.5px dashed var(--color-secundario);
+  border-radius: var(--radio-borde-campo);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.tomas-contador-grande {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-primario);
+}
+
+/* ==========================================================================
+   ESTILOS DE LA AGENDA DEL PACIENTE (agenda.html) - Móvil Accesible
+   ========================================================================== */
+
+/* Contenedor móvil centrado en pantalla grande */
+.contenedor-movil-paciente {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-fondo-pagina);
+  position: relative;
+  box-shadow: 0 0 40px rgba(15, 94, 99, 0.12);
+  padding-bottom: 95px; /* Espacio para barra de navegación inferior */
+  font-size: 16px; /* Mínimo 16px para accesibilidad */
+}
+
+/* Encabezado redondeado de color primario */
+.encabezado-paciente {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: var(--color-blanco);
+  padding: 1.75rem 1.25rem 2rem 1.25rem;
+  border-bottom-left-radius: 1.75rem;
+  border-bottom-right-radius: 1.75rem;
+  box-shadow: 0 8px 24px rgba(15, 94, 99, 0.22);
+}
+
+.encabezado-saludo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.encabezado-fecha {
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Barra de progreso de tomas diarias */
+.tarjeta-progreso-diario {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde-tarjeta);
+  border: 1px solid var(--color-gris-borde);
+  box-shadow: var(--sombra-suave);
+  padding: 1.2rem;
+  margin: -1.25rem 1rem 1.25rem 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.barra-progreso-med {
+  height: 16px;
+  border-radius: 1rem;
+  background-color: #E5E7EB;
+  overflow: hidden;
+}
+
+.barra-progreso-llenado {
+  background: linear-gradient(90deg, var(--color-secundario) 0%, var(--color-exito) 100%);
+  height: 100%;
+  border-radius: 1rem;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Tarjetas de toma de medicamentos */
+.tarjeta-toma {
+  background-color: var(--color-blanco);
+  border-radius: 1.1rem;
+  border: 1.5px solid var(--color-gris-borde);
+  box-shadow: var(--sombra-suave);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.tarjeta-toma-hora {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-primario);
+  line-height: 1;
+}
+
+.tarjeta-toma-med {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+  margin-top: 0.25rem;
+}
+
+.tarjeta-toma-dosis {
+  font-size: 1rem;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+/* Tarjeta destacada pendiente */
+.tarjeta-toma-pendiente {
+  border: 2.5px solid var(--color-advertencia) !important;
+  background-color: #FFFCF2 !important;
+  box-shadow: 0 6px 20px rgba(217, 154, 0, 0.18) !important;
+  transform: scale(1.01);
+}
+
+/* Botón gigante verde "YA LO TOMÉ" (Mínimo 56px de alto) */
+.btn-ya-lo-tome {
+  min-height: 58px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background-color: var(--color-exito);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.85rem;
+  box-shadow: 0 4px 15px rgba(46, 139, 87, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-ya-lo-tome:hover {
+  background-color: var(--color-exito-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(46, 139, 87, 0.4);
+}
+
+.btn-ya-lo-tome:active {
+  transform: translateY(0);
+}
+
+/* Estados de las tomas */
+.badge-estado-toma {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.estado-tomada {
+  background-color: #E8F5E9;
+  color: var(--color-exito);
+  border: 1px solid rgba(46, 139, 87, 0.3);
+}
+
+.estado-pendiente {
+  background-color: #FFF9E6;
+  color: var(--color-advertencia);
+  border: 1px solid rgba(217, 154, 0, 0.35);
+}
+
+.estado-programada {
+  background-color: #F3F4F6;
+  color: var(--color-gris);
+  border: 1px solid var(--color-gris-borde);
+}
+
+.estado-omitida {
+  background-color: #FFEBEE;
+  color: var(--color-peligro);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+}
+
+/* Tarjeta de Próxima Cita */
+.tarjeta-proxima-cita {
+  background-color: var(--color-blanco);
+  border-radius: 1.1rem;
+  border: 1.5px solid rgba(15, 94, 99, 0.2);
+  padding: 1.2rem;
+  margin: 1.5rem 1rem 1rem 1rem;
+  box-shadow: var(--sombra-suave);
+}
+
+/* Barra inferior de navegación fija */
+.barra-inferior-paciente {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 72px;
+  background-color: var(--color-blanco);
+  border-top: 1px solid var(--color-gris-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 1030;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.nav-item-inferior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gris);
+  text-decoration: none !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.2rem;
+  padding: 0.35rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.nav-item-inferior i {
+  font-size: 1.45rem;
+}
+
+.nav-item-inferior.active {
+  color: var(--color-primario);
+}
+
+.nav-item-inferior.active i {
+  color: var(--color-primario);
+}
+
+.nav-item-inferior:hover {
+  color: var(--color-secundario);
+}
+
+/* Animación de felicitación */
+@keyframes aparecerFelicitacion {
+  0% { transform: scale(0.85); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.mensaje-felicitacion-amable {
+  background: linear-gradient(135deg, #E8F5E9 0%, #DDF1F0 100%);
+  border: 2px solid var(--color-exito);
+  color: #1E4620;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.2rem;
+  animation: aparecerFelicitacion 0.4s ease-out forwards;
+}
+
+/* ==========================================================================
+   ESTILOS PARA LA VISTA DEL CUIDADOR (cuidador.html)
+   ========================================================================== */
+
+.punto-alerta-rojo {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-peligro);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2);
+  display: inline-block;
+}
+
+.meta-cumplida-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: #E8F5E9;
+  color: var(--color-exito);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(46, 139, 87, 0.3);
+}
+
+.alerta-cuidador-urgente {
+  background-color: #FDF2F2;
+  border: 2px solid var(--color-peligro);
+  border-radius: 1rem;
+  padding: 1rem;
+  color: #771D1D;
+  box-shadow: 0 4px 15px rgba(192, 57, 43, 0.15);
+}
+
+
+
+
+/* ==========================================================================
+   VISTA DE GESTIÓN DE PACIENTES (pacientes.html)
+   ========================================================================== */
+
+/* Barra de herramientas */
+.barra-herramientas {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde-tarjeta);
+  border: 1px solid var(--color-gris-borde);
+  box-shadow: var(--sombra-suave);
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.contenedor-busqueda {
+  position: relative;
+}
+
+.contenedor-busqueda i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gris);
+  font-size: 1.1rem;
+}
+
+.contenedor-busqueda .campo-entrada {
+  padding-left: 2.75rem;
+}
+
+/* Badges de Adherencia en colores según umbral */
+.badge-adherencia {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+}
+
+.adherencia-alta {
+  background-color: #E8F5E9;
+  color: var(--color-exito);
+  border: 1px solid rgba(46, 139, 87, 0.3);
+}
+
+.adherencia-media {
+  background-color: #FFF9E6;
+  color: var(--color-advertencia);
+  border: 1px solid rgba(217, 154, 0, 0.3);
+}
+
+.adherencia-baja {
+  background-color: #FFEBEE;
+  color: var(--color-peligro);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+}
+
+/* Tabla de Pacientes */
+.tabla-pacientes-contenedor {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde-tarjeta);
+  border: 1px solid var(--color-gris-borde);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+}
+
+.table.tabla-med {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.table.tabla-med thead th {
+  background-color: #F8FAFA;
+  color: var(--color-texto-secundario);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--color-gris-borde);
+  padding: 1rem 1.1rem;
+  white-space: nowrap;
+}
+
+.table.tabla-med tbody td {
+  padding: 1rem 1.1rem;
+  font-size: 0.95rem;
+  color: var(--color-texto-principal);
+  border-bottom: 1px solid var(--color-gris-borde);
+}
+
+.table.tabla-med tbody tr:hover {
+  background-color: rgba(221, 241, 240, 0.25);
+}
+
+/* Botones de acción en tabla */
+.btn-accion {
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn-accion-ver {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  border-color: rgba(15, 94, 99, 0.2);
+}
+
+.btn-accion-ver:hover {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.btn-accion-editar {
+  background-color: #F3F4F6;
+  color: var(--color-texto-secundario);
+  border-color: var(--color-gris-borde);
+}
+
+.btn-accion-editar:hover {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  border-color: var(--color-secundario);
+}
+
+.btn-accion-eliminar {
+  background-color: #FFF5F5;
+  color: var(--color-peligro);
+  border-color: rgba(192, 57, 43, 0.2);
+}
+
+.btn-accion-eliminar:hover {
+  background-color: var(--color-peligro);
+  color: var(--color-blanco);
+}
+
+/* Paginación */
+.paginacion-med .page-link {
+  color: var(--color-primario);
+  border: 1px solid var(--color-gris-borde);
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  border-radius: 0.5rem !important;
+  margin: 0 0.2rem;
+}
+
+.paginacion-med .page-item.active .page-link {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.paginacion-med .page-link:hover {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+}
+
+/* Modales */
+.modal-content.modal-med {
+  border-radius: 1.25rem;
+  border: none;
+  box-shadow: var(--sombra-elevada);
+  overflow: hidden;
+}
+
+.modal-header-med {
+  background-color: var(--color-fondo-claro);
+  border-bottom: 1px solid rgba(15, 94, 99, 0.15);
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-titulo-med {
+  color: var(--color-primario);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* Toast flotante para feedback de acciones */
+.toast-notificacion {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1080;
+  min-width: 300px;
+}
