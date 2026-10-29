@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reportes y Estadísticas de Adherencia - MedRecordatorio: Análisis clínico, tasas de cumplimiento farmacológico y dosis omitidas.">
+  <title>Reportes y Estadísticas | MedRecordatorio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Personalizados Compartidos -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="vista-reportes-salud">
+
+  <div class="layout-dashboard">
+
+    <!-- ====================================================================
+         MENÚ LATERAL (Fijo en escritorio / Offcanvas en móvil)
+         ==================================================================== -->
+    <div class="offcanvas-lg offcanvas-start sidebar-med" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasEtiqueta">
+      
+      <!-- Encabezado / Logo del Sistema -->
+      <a href="panel.html" class="sidebar-marca">
+        <div class="sidebar-marca-icono" aria-hidden="true">
+          <i class="bi bi-plus-lg"></i>
+        </div>
+        <div>
+          <div class="sidebar-marca-texto">MedRecordatorio</div>
+          <small class="text-white-50" style="font-size: 0.75rem;">Personal de Salud</small>
+        </div>
+      </a>
+
+      <!-- Botón cerrar para pantalla móvil dentro del offcanvas -->
+      <div class="d-lg-none px-3 pt-2 text-end">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Cerrar menú"></button>
+      </div>
+
+      <!-- Navegación Lateral -->
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <ul class="nav flex-column list-unstyled mb-0">
+          <li class="nav-item">
+            <a href="panel.html" class="sidebar-link">
+              <i class="bi bi-grid-1x2"></i>
+              <span>Panel</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pacientes.html" class="sidebar-link">
+              <i class="bi bi-people"></i>
+              <span>Pacientes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tratamientos.html" class="sidebar-link">
+              <i class="bi bi-capsule"></i>
+              <span>Tratamientos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="citas.html" class="sidebar-link">
+              <i class="bi bi-calendar2-week"></i>
+              <span>Citas</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reportes.html" class="sidebar-link active" aria-current="page">
+              <i class="bi bi-bar-chart-line-fill"></i>
+              <span>Reportes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="usuarios.html" class="sidebar-link">
+              <i class="bi bi-person-gear"></i>
+              <span>Usuarios</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Pie de menú lateral -->
+      <div class="p-3 border-top border-white border-opacity-10 text-white-50 small">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-shield-check text-white"></i>
+          <span>Sistema Seguro v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL
+         ==================================================================== -->
+    <div class="contenido-principal-con-sidebar d-flex flex-column flex-grow-1">
+
+      <!-- Barra Superior (Topbar) -->
+      <header class="topbar-med">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Botón de apertura de menú en móvil -->
+          <button 
+            class="btn btn-outline-secondary d-lg-none py-1 px-2 border-0" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#sidebarOffcanvas" 
+            aria-controls="sidebarOffcanvas"
+            aria-label="Abrir menú de navegación"
+          >
+            <i class="bi bi-list fs-3"></i>
+          </button>
+          
+          <h1 class="topbar-titulo">Reportes y Estadísticas</h1>
+        </div>
+
+        <!-- Acciones rápidas de exportación y Perfil de Usuario -->
+        <div class="topbar-usuario-info">
+          <div class="d-none d-md-flex align-items-center gap-2 me-2">
+            <button type="button" id="btn-topbar-exportar-csv" class="btn btn-sm btn-outline-secondary py-1 px-3 d-flex align-items-center gap-1">
+              <i class="bi bi-file-earmark-excel text-success"></i>
+              <span>Exportar CSV</span>
+            </button>
+            <button type="button" id="btn-topbar-imprimir" class="btn btn-sm btn-outline-secondary py-1 px-3 d-flex align-items-center gap-1">
+              <i class="bi bi-printer text-primary"></i>
+              <span>Imprimir</span>
+            </button>
+          </div>
+
+          <div class="d-none d-sm-flex align-items-center gap-2">
+            <div class="avatar-med" aria-hidden="true">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="text-start">
+              <div id="usuario-nombre-topbar" class="fw-bold text-dark" style="font-size: 0.95rem;">Dr. Carlos Rivas</div>
+              <small class="text-muted" style="font-size: 0.8rem;">Médico Geriatra</small>
+            </div>
+          </div>
+
+          <a href="#" class="btn-cerrar-sesion accion-cerrar-sesion" role="button" title="Cerrar la sesión actual">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="d-none d-md-inline">Cerrar sesión</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Encabezado exclusivo para vista de impresión formal -->
+      <div class="encabezado-impresion p-4 bg-white">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div class="sidebar-marca-icono" style="background-color: #0F5E63; color: white;">
+              <i class="bi bi-plus-lg"></i>
+            </div>
+            <div>
+              <h2 class="h4 fw-bold mb-0" style="color: #0F5E63;">MedRecordatorio - Reporte Clínico Oficial</h2>
+              <small class="text-muted">Servicio de Geriatría y Monitoreo Farmacológico Integral</small>
+            </div>
+          </div>
+          <div class="text-end text-muted small">
+            <div><strong>Fecha de emisión:</strong> <span id="fecha-impresion-reporte"></span></div>
+            <div><strong>Responsable:</strong> Dr. Carlos Rivas (CMP 48215)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor Principal de Reportes -->
+      <main class="container-fluid p-3 p-md-4">
+
+        <!-- 1. Cuatro Tarjetas de Métricas Clave (KPIs) -->
+        <section aria-labelledby="seccion-kpis-reportes" class="mb-4">
+          <h2 id="seccion-kpis-reportes" class="visually-hidden">Métricas Globales de Adherencia</h2>
+          <div class="row g-3" id="contenedor-kpis-reportes">
+            <!-- Construido dinámicamente con JS desde DATOS_REPORTES.kpis -->
+          </div>
+        </section>
+
+        <!-- 2. Barra de Filtros y Herramientas -->
+        <section class="tarjeta-med mb-4" aria-label="Herramientas de filtrado de reporte">
+          <div class="row g-3 align-items-center">
+            
+            <!-- Selector de Periodo -->
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="select-reporte-periodo" class="etiqueta-formulario mb-1" style="font-size: 0.85rem;">
+                <i class="bi bi-clock-history me-1 text-primary"></i> Periodo analizado:
+              </label>
+              <select id="select-reporte-periodo" class="form-select campo-entrada">
+                <option value="7d" selected>Últimos 7 días</option>
+                <option value="30d">Últimos 30 días</option>
+                <option value="mes">Mes en curso (Octubre)</option>
+                <option value="trimestre">Tercer Trimestre</option>
+              </select>
+            </div>
+
+            <!-- Selector de Diagnóstico -->
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="select-reporte-diagnostico" class="etiqueta-formulario mb-1" style="font-size: 0.85rem;">
+                <i class="bi bi-heart-pulse me-1 text-danger"></i> Diagnóstico:
+              </label>
+              <select id="select-reporte-diagnostico" class="form-select campo-entrada">
+                <option value="Todos" selected>Todos los diagnósticos</option>
+                <option value="HTA">Hipertensión (HTA)</option>
+                <option value="DM2">Diabetes Tipo 2 (DM2)</option>
+                <option value="Dislipidemia">Dislipidemia</option>
+                <option value="ICC">Insuficiencia Cardíaca (ICC)</option>
+                <option value="Hipotiroidismo">Hipotiroidismo</option>
+              </select>
+            </div>
+
+            <!-- Selector de Nivel de Adherencia -->
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="select-reporte-nivel" class="etiqueta-formulario mb-1" style="font-size: 0.85rem;">
+                <i class="bi bi-speedometer2 me-1 text-warning"></i> Nivel de Adherencia:
+              </label>
+              <select id="select-reporte-nivel" class="form-select campo-entrada">
+                <option value="Todos" selected>Todos los niveles</option>
+                <option value="Alta">Alta (≥ 85% meta cumplida)</option>
+                <option value="Moderada">Moderada (70% - 84%)</option>
+                <option value="Baja">Crítica / En riesgo (< 70%)</option>
+              </select>
+            </div>
+
+            <!-- Buscador en tiempo real por DNI o Paciente -->
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="input-reporte-busqueda" class="etiqueta-formulario mb-1" style="font-size: 0.85rem;">
+                <i class="bi bi-search me-1 text-secondary"></i> Buscar paciente:
+              </label>
+              <div class="contenedor-busqueda">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input 
+                  type="text" 
+                  id="input-reporte-busqueda" 
+                  class="form-control campo-entrada" 
+                  placeholder="DNI o nombre..."
+                  aria-label="Buscar paciente en reporte"
+                >
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Botones de Acción en móvil -->
+          <div class="d-flex d-md-none gap-2 mt-3 pt-3 border-top">
+            <button type="button" id="btn-movil-exportar-csv" class="btn btn-outline-success w-50 py-2 d-flex align-items-center justify-content-center gap-2">
+              <i class="bi bi-file-earmark-excel"></i>
+              <span>Exportar</span>
+            </button>
+            <button type="button" id="btn-movil-imprimir" class="btn btn-outline-primary w-50 py-2 d-flex align-items-center justify-content-center gap-2">
+              <i class="bi bi-printer"></i>
+              <span>Imprimir</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Fila de Gráficos Analíticos (Chart.js) -->
+        <section class="row g-4 mb-4" aria-label="Visualizaciones analíticas">
+
+          <!-- Gráfico 1: Tendencia Histórica de Adherencia vs Meta -->
+          <div class="col-12 col-xl-7">
+            <div class="tarjeta-med d-flex flex-column h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                <div>
+                  <h3 class="h5 fw-bold mb-0 text-dark">Evolución de Adherencia Farmacológica (%)</h3>
+                  <small class="text-muted">Cumplimiento promedio en las últimas 8 semanas</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge rounded-pill bg-light text-dark border px-3 py-2">
+                    <i class="bi bi-flag-fill text-danger me-1"></i> Meta institucional: 85%
+                  </span>
+                </div>
+              </div>
+              <div class="flex-grow-1" style="min-height: 290px; position: relative;">
+                <canvas id="grafico-reporte-tendencia" aria-label="Gráfico de tendencia de adherencia"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico 2: Distribución de Estado de Tomas -->
+          <div class="col-12 col-xl-5">
+            <div class="tarjeta-med d-flex flex-column h-100">
+              <div class="mb-3">
+                <h3 class="h5 fw-bold mb-0 text-dark">Distribución Global de Tomas</h3>
+                <small class="text-muted">Desglose porcentual según horario y confirmación</small>
+              </div>
+              <div class="flex-grow-1 d-flex align-items-center justify-content-center py-2">
+                <div class="contenedor-dona" style="max-width: 240px;">
+                  <canvas id="grafico-reporte-distribucion" aria-label="Gráfico de distribución de tomas"></canvas>
+                  <div class="centro-dona-texto" aria-hidden="true">
+                    <div id="reporte-dona-porcentaje" class="centro-dona-porcentaje">86.8%</div>
+                    <div class="centro-dona-etiqueta">Adherencia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-2 text-center pt-3 border-top mt-auto small">
+                <div class="col-4">
+                  <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background-color: #2E8B57;"></span>
+                  <div class="fw-bold text-dark">A tiempo</div>
+                  <div class="text-muted" id="stat-tomas-tiempo">86.8% (2,110)</div>
+                </div>
+                <div class="col-4">
+                  <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background-color: #D99A00;"></span>
+                  <div class="fw-bold text-dark">Con retraso</div>
+                  <div class="text-muted" id="stat-tomas-retraso">8.0% (194)</div>
+                </div>
+                <div class="col-4">
+                  <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background-color: #C0392B;"></span>
+                  <div class="fw-bold text-dark">Omitidas</div>
+                  <div class="text-muted" id="stat-tomas-omitidas">5.2% (126)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico 3: Cumplimiento Promedio por Diagnóstico -->
+          <div class="col-12 col-lg-6">
+            <div class="tarjeta-med h-100">
+              <div class="mb-3">
+                <h3 class="h5 fw-bold mb-0 text-dark">Adherencia Media por Condición Clínica</h3>
+                <small class="text-muted">Comparativa según patología principal del paciente</small>
+              </div>
+              <div style="min-height: 240px; position: relative;">
+                <canvas id="grafico-reporte-diagnostico" aria-label="Gráfico de adherencia por patología"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico 4: Horarios con Mayor Tasa de Omisión -->
+          <div class="col-12 col-lg-6">
+            <div class="tarjeta-med h-100">
+              <div class="mb-3">
+                <h3 class="h5 fw-bold mb-0 text-dark">Horarios Críticos de Dosis Omitidas</h3>
+                <small class="text-muted">Horas del día donde se concentra la mayor inobservancia</small>
+              </div>
+              <div style="min-height: 240px; position: relative;">
+                <canvas id="grafico-reporte-horarios" aria-label="Gráfico de dosis omitidas por franja horaria"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- 4. Tabla Detallada de Adherencia por Paciente -->
+        <section class="tarjeta-med p-0 overflow-hidden mb-4" aria-label="Tabla de pacientes y adherencia">
+          
+          <div class="p-3 p-md-4 border-bottom d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div>
+              <h2 class="h5 fw-bold mb-0 text-dark">Desglose de Adherencia Individual</h2>
+              <small class="text-muted">Supervisión nominal de cumplimiento y detección de riesgo farmacológico</small>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-light text-dark border px-3 py-2 small" id="contador-pacientes-filtrados">
+                Mostrando 8 pacientes
+              </span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table tabla-med table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">DNI</th>
+                  <th scope="col">Diagnóstico</th>
+                  <th scope="col">Tomas / Omitidas</th>
+                  <th scope="col" style="min-width: 170px;">Adherencia (%)</th>
+                  <th scope="col" class="text-center">Nivel de Riesgo</th>
+                  <th scope="col" class="text-center">Ficha Clínica</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-reporte-pacientes-cuerpo">
+                <!-- Construido dinámicamente con JS desde LISTA_PACIENTES_GESTION -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pie de Tabla -->
+          <div class="p-3 bg-light border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small text-muted">
+            <div>
+              <i class="bi bi-info-circle me-1"></i> Pacientes con adherencia inferior al <strong>80%</strong> generan notificación automática al equipo geriátrico.
+            </div>
+            <div class="fw-semibold">
+              Adherencia global ponderada: <span class="text-success fw-bold">86.8%</span>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: Ficha Detallada de Adherencia de Paciente
+       ==================================================================== -->
+  <div class="modal fade" id="modal-ficha-adherencia" tabindex="-1" aria-labelledby="modalFichaAdherenciaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar-med" style="background-color: var(--color-primario); color: white;">
+              <i class="bi bi-file-medical-fill"></i>
+            </div>
+            <div>
+              <h3 class="modal-titulo-med" id="modalFichaAdherenciaTitulo">Ficha Farmacológica de Adherencia</h3>
+              <small class="text-muted" id="modal-ficha-subtitulo">Detalle individualizado y recomendaciones clínicas</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+        </div>
+
+        <div class="modal-body p-4" id="modal-ficha-adherencia-cuerpo">
+          <!-- Renderizado dinámicamente con JS -->
+        </div>
+
+        <div class="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-lg me-1"></i> Cerrar
+          </button>
+          <button type="button" class="btn-verde" id="btn-imprimir-ficha-modal">
+            <i class="bi bi-printer me-1"></i> Imprimir Ficha
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Toast Flotante -->
+  <div class="toast-notificacion" id="contenedor-toast-reporte" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Chart.js CDN para gráficos analíticos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lógica y Datos de MedRecordatorio -->
+  <script src="js/app.js"></script>
+</body>
+</html>

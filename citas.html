@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agenda de Citas Médicas - MedRecordatorio: Programación, consulta y seguimiento de citas de pacientes geriátricos.">
+  <title>Agenda de Citas | MedRecordatorio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Personalizados Compartidos -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="vista-citas-salud">
+
+  <div class="layout-dashboard">
+
+    <!-- ====================================================================
+         MENÚ LATERAL (Fijo en escritorio / Offcanvas en móvil)
+         ==================================================================== -->
+    <div class="offcanvas-lg offcanvas-start sidebar-med" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasEtiqueta">
+      
+      <!-- Encabezado / Logo del Sistema -->
+      <a href="panel.html" class="sidebar-marca">
+        <div class="sidebar-marca-icono" aria-hidden="true">
+          <i class="bi bi-plus-lg"></i>
+        </div>
+        <div>
+          <div class="sidebar-marca-texto">MedRecordatorio</div>
+          <small class="text-white-50" style="font-size: 0.75rem;">Personal de Salud</small>
+        </div>
+      </a>
+
+      <!-- Botón cerrar para pantalla móvil dentro del offcanvas -->
+      <div class="d-lg-none px-3 pt-2 text-end">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Cerrar menú"></button>
+      </div>
+
+      <!-- Navegación Lateral -->
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <ul class="nav flex-column list-unstyled mb-0">
+          <li class="nav-item">
+            <a href="panel.html" class="sidebar-link">
+              <i class="bi bi-grid-1x2"></i>
+              <span>Panel</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pacientes.html" class="sidebar-link">
+              <i class="bi bi-people"></i>
+              <span>Pacientes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tratamientos.html" class="sidebar-link">
+              <i class="bi bi-capsule"></i>
+              <span>Tratamientos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="citas.html" class="sidebar-link active" aria-current="page">
+              <i class="bi bi-calendar2-week-fill"></i>
+              <span>Citas</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reportes.html" class="sidebar-link">
+              <i class="bi bi-bar-chart-line"></i>
+              <span>Reportes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="usuarios.html" class="sidebar-link">
+              <i class="bi bi-person-gear"></i>
+              <span>Usuarios</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Pie de menú lateral -->
+      <div class="p-3 border-top border-white border-opacity-10 text-white-50 small">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-shield-check text-white"></i>
+          <span>Sistema Seguro v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL
+         ==================================================================== -->
+    <div class="contenido-principal-con-sidebar d-flex flex-column flex-grow-1">
+
+      <!-- Barra Superior (Topbar) -->
+      <header class="topbar-med">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Botón de apertura de menú en móvil -->
+          <button 
+            class="btn btn-outline-secondary d-lg-none py-1 px-2 border-0" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#sidebarOffcanvas" 
+            aria-controls="sidebarOffcanvas"
+            aria-label="Abrir menú de navegación"
+          >
+            <i class="bi bi-list fs-3"></i>
+          </button>
+          
+          <h1 class="topbar-titulo">Agenda de Citas</h1>
+        </div>
+
+        <!-- Perfil y Enlace para Cerrar Sesión -->
+        <div class="topbar-usuario-info">
+          <div class="d-none d-sm-flex align-items-center gap-2">
+            <div class="avatar-med" aria-hidden="true">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="text-start">
+              <div id="usuario-nombre-topbar" class="fw-bold text-dark" style="font-size: 0.95rem;">Dr. Carlos Rivas</div>
+              <small class="text-muted" style="font-size: 0.8rem;">Médico Geriatra</small>
+            </div>
+          </div>
+
+          <a href="#" class="btn-cerrar-sesion accion-cerrar-sesion" role="button" title="Cerrar la sesión actual">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="d-none d-md-inline">Cerrar sesión</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Contenedor Principal de Citas -->
+      <main class="container-fluid p-3 p-md-4">
+
+        <!-- 1. Cuatro Tarjetas de Resumen (KPIs de Citas) -->
+        <section aria-labelledby="seccion-kpis-citas" class="mb-4">
+          <h2 id="seccion-kpis-citas" class="visually-hidden">Resumen de Citas de Pacientes</h2>
+          <div class="row g-3" id="contenedor-kpis-citas">
+            <!-- Construido dinámicamente con JS desde DATOS_CITAS.kpis -->
+          </div>
+        </section>
+
+        <!-- 2. Barra de Herramientas: Buscador, Filtros y Botón Agendar Cita -->
+        <section class="barra-herramientas" aria-label="Herramientas de filtrado de citas">
+          <div class="row g-3 align-items-center">
+            
+            <!-- Buscador en tiempo real -->
+            <div class="col-12 col-md-4 col-lg-3">
+              <div class="contenedor-busqueda">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input 
+                  type="text" 
+                  id="input-busqueda-cita" 
+                  class="form-control campo-entrada" 
+                  placeholder="Buscar paciente o médico..."
+                  aria-label="Buscar cita"
+                >
+              </div>
+            </div>
+
+            <!-- Filtro por Fecha -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+              <div class="d-flex align-items-center gap-2">
+                <label for="select-filtro-fecha-cita" class="fw-semibold text-nowrap text-secondary mb-0" style="font-size: 0.85rem;">
+                  Fecha:
+                </label>
+                <select id="select-filtro-fecha-cita" class="form-select campo-entrada" aria-label="Filtrar por fecha">
+                  <option value="Todos" selected>Todas las fechas</option>
+                  <option value="hoy">Citas de hoy</option>
+                  <option value="manana">Citas de mañana</option>
+                  <option value="semana">Esta semana</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Filtro por Especialidad -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+              <div class="d-flex align-items-center gap-2">
+                <label for="select-filtro-especialidad-cita" class="fw-semibold text-nowrap text-secondary mb-0" style="font-size: 0.85rem;">
+                  Especialidad:
+                </label>
+                <select id="select-filtro-especialidad-cita" class="form-select campo-entrada" aria-label="Filtrar por especialidad">
+                  <option value="Todos" selected>Todas las especialidades</option>
+                  <option value="Geriatría">Geriatría</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Endocrinología">Endocrinología</option>
+                  <option value="Medicina general">Medicina general</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Botón verde "+ Agendar cita" -->
+            <div class="col-12 col-md-2 col-lg-3 text-lg-end">
+              <button type="button" id="btn-nueva-cita" class="btn-verde w-100 w-lg-auto justify-content-center">
+                <i class="bi bi-calendar-plus-fill fs-5"></i>
+                <span>+ Agendar cita</span>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. Listado / Tabla de Citas -->
+        <section class="tabla-pacientes-contenedor" aria-label="Listado de citas médicas">
+          <div class="table-responsive">
+            <table class="table tabla-med table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha / Hora</th>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">Especialidad & Médico</th>
+                  <th scope="col">Consultorio / Tipo</th>
+                  <th scope="col">Motivo de Consulta</th>
+                  <th scope="col" class="text-center">Estado</th>
+                  <th scope="col" class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-citas-cuerpo">
+                <!-- Construido dinámicamente con JS desde LISTA_CITAS_GESTION -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pie de Tabla -->
+          <div class="p-3 border-top d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 bg-white">
+            <div id="info-paginacion-citas" class="small text-muted fw-medium">
+              Cargando citas...
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="btn-exportar-citas-csv" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-file-earmark-excel text-success me-1"></i> Exportar Citas
+              </button>
+              <button type="button" id="btn-imprimir-citas" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-printer text-primary me-1"></i> Imprimir Agenda
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: Agendar Nueva Cita
+       ==================================================================== -->
+  <div class="modal fade" id="modal-cita-form" tabindex="-1" aria-labelledby="modalCitaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar-med" style="background-color: var(--color-primario); color: white;">
+              <i class="bi bi-calendar-plus"></i>
+            </div>
+            <div>
+              <h3 class="modal-titulo-med" id="modalCitaTitulo">Programar Nueva Cita Médica</h3>
+              <small class="text-muted">Registro de atención presencial o teleconsulta</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+        </div>
+
+        <form id="form-cita-nueva" novalidate>
+          <div class="modal-body p-4">
+            
+            <div class="row g-3">
+              
+              <!-- Paciente -->
+              <div class="col-12 col-md-6">
+                <label for="cita-paciente-select" class="etiqueta-formulario">
+                  Paciente <span class="text-danger">*</span>
+                </label>
+                <select id="cita-paciente-select" class="form-select campo-entrada" required>
+                  <!-- Poblado dinámicamente con los pacientes -->
+                </select>
+              </div>
+
+              <!-- Especialidad -->
+              <div class="col-12 col-md-6">
+                <label for="cita-especialidad" class="etiqueta-formulario">
+                  Especialidad <span class="text-danger">*</span>
+                </label>
+                <select id="cita-especialidad" class="form-select campo-entrada" required>
+                  <option value="Geriatría" selected>Geriatría</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Endocrinología">Endocrinología</option>
+                  <option value="Medicina general">Medicina general</option>
+                  <option value="Neurología">Neurología</option>
+                </select>
+              </div>
+
+              <!-- Médico Tratante -->
+              <div class="col-12 col-md-6">
+                <label for="cita-medico" class="etiqueta-formulario">
+                  Médico Tratante <span class="text-danger">*</span>
+                </label>
+                <select id="cita-medico" class="form-select campo-entrada" required>
+                  <option value="Dr. Carlos Rivas" selected>Dr. Carlos Rivas (Geriatría)</option>
+                  <option value="Dr. Fernando Wong">Dr. Fernando Wong (Cardiología)</option>
+                  <option value="Dra. Sofía Alarcón">Dra. Sofía Alarcón (Endocrinología)</option>
+                  <option value="Lic. Elena Morales">Lic. Elena Morales (Enfermería)</option>
+                </select>
+              </div>
+
+              <!-- Modalidad / Tipo -->
+              <div class="col-12 col-md-6">
+                <label for="cita-tipo" class="etiqueta-formulario">
+                  Modalidad de Consulta
+                </label>
+                <select id="cita-tipo" class="form-select campo-entrada">
+                  <option value="Presencial" selected>Presencial en Consultorio</option>
+                  <option value="Teleconsulta">Teleconsulta virtual</option>
+                </select>
+              </div>
+
+              <!-- Fecha -->
+              <div class="col-12 col-md-4">
+                <label for="cita-fecha" class="etiqueta-formulario">
+                  Fecha <span class="text-danger">*</span>
+                </label>
+                <input type="date" id="cita-fecha" class="form-control campo-entrada" required>
+              </div>
+
+              <!-- Hora -->
+              <div class="col-12 col-md-4">
+                <label for="cita-hora" class="etiqueta-formulario">
+                  Hora <span class="text-danger">*</span>
+                </label>
+                <input type="time" id="cita-hora" class="form-control campo-entrada" value="10:00" required>
+              </div>
+
+              <!-- Consultorio -->
+              <div class="col-12 col-md-4">
+                <label for="cita-consultorio" class="etiqueta-formulario">
+                  Consultorio / Enlace
+                </label>
+                <input type="text" id="cita-consultorio" class="form-control campo-entrada" placeholder="Ej. Consultorio 8" value="Consultorio 8">
+              </div>
+
+              <!-- Motivo de la Cita -->
+              <div class="col-12">
+                <label for="cita-motivo" class="etiqueta-formulario">
+                  Motivo de la Consulta <span class="text-danger">*</span>
+                </label>
+                <textarea id="cita-motivo" class="form-control campo-entrada" rows="2" placeholder="Describa el motivo o chequeo a realizar..." required></textarea>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn-verde" id="btn-guardar-cita">
+              <i class="bi bi-calendar-check me-1"></i> Agendar Cita
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: Reprogramar Cita
+       ==================================================================== -->
+  <div class="modal fade" id="modal-cita-reprogramar" tabindex="-1" aria-labelledby="modalReprogramarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-med">
+        
+        <div class="modal-header modal-header-med d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar-med" style="background-color: var(--color-advertencia); color: white;">
+              <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+              <h3 class="modal-titulo-med" id="modalReprogramarTitulo">Reprogramar Cita</h3>
+              <small class="text-muted" id="reprogramar-subtitulo">Cambio de horario para el paciente</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+        </div>
+
+        <form id="form-cita-reprogramar" novalidate>
+          <input type="hidden" id="reprogramar-cita-id">
+          
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label for="reprogramar-fecha" class="etiqueta-formulario">Nueva Fecha <span class="text-danger">*</span></label>
+              <input type="date" id="reprogramar-fecha" class="form-control campo-entrada" required>
+            </div>
+            <div class="mb-3">
+              <label for="reprogramar-hora" class="etiqueta-formulario">Nueva Hora <span class="text-danger">*</span></label>
+              <input type="time" id="reprogramar-hora" class="form-control campo-entrada" required>
+            </div>
+            <div class="mb-2">
+              <label for="reprogramar-motivo" class="etiqueta-formulario">Motivo de Reprogramación</label>
+              <input type="text" id="reprogramar-motivo" class="form-control campo-entrada" placeholder="Ej. Solicitud del paciente, cruce médico">
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn-verde">
+              <i class="bi bi-check2 me-1"></i> Confirmar Reprogramación
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Toast Flotante -->
+  <div class="toast-notificacion" id="contenedor-toast-cita" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica y Datos de MedRecordatorio -->
+  <script src="js/app.js"></script>
+</body>
+</html>

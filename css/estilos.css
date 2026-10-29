@@ -1164,3 +1164,313 @@ body.bg-auth {
   z-index: 1080;
   min-width: 300px;
 }
+
+/* ==========================================================================
+   ESTILOS PARA MÓDULO DE USUARIOS (usuarios.html)
+   ========================================================================== */
+
+/* KPI Púrpura para Cuidadores */
+.kpi-borde-morado { border-left-color: #8E44AD !important; }
+.kpi-icono-morado { background-color: rgba(142, 68, 173, 0.12); color: #8E44AD; }
+
+/* Avatares de usuario con iniciales */
+.avatar-usuario {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-salud {
+  background: linear-gradient(135deg, #0F5E63 0%, #1A9AA0 100%);
+}
+
+.avatar-paciente {
+  background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+}
+
+.avatar-cuidador {
+  background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+}
+
+.avatar-admin {
+  background: linear-gradient(135deg, #D99A00 0%, #F39C12 100%);
+}
+
+/* Badges de Roles */
+.badge-rol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.badge-rol-salud {
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+  border: 1px solid rgba(15, 94, 99, 0.2);
+}
+
+.badge-rol-paciente {
+  background-color: var(--color-exito-claro);
+  color: var(--color-exito);
+  border: 1px solid rgba(46, 139, 87, 0.2);
+}
+
+.badge-rol-cuidador {
+  background-color: rgba(142, 68, 173, 0.12);
+  color: #8E44AD;
+  border: 1px solid rgba(142, 68, 173, 0.2);
+}
+
+.badge-rol-admin {
+  background-color: var(--color-advertencia-claro);
+  color: #B27B00;
+  border: 1px solid rgba(217, 154, 0, 0.25);
+}
+
+/* Badges de Estado */
+.badge-estado-activo {
+  background-color: #E8F8F0;
+  color: #1E7E44;
+  border: 1px solid rgba(46, 139, 87, 0.25);
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.badge-estado-activo::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2E8B57;
+}
+
+.badge-estado-inactivo {
+  background-color: #FEE8E8;
+  color: #A92518;
+  border: 1px solid rgba(192, 57, 43, 0.25);
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.badge-estado-inactivo::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #C0392B;
+}
+
+/* ==========================================================================
+   ESTILOS PARA MÓDULO DE REPORTES (reportes.html)
+   ========================================================================== */
+
+/* Barras de Adherencia en Tablas */
+.barra-adherencia-contenedor {
+  width: 100%;
+  min-width: 110px;
+  background-color: #E5E7EB;
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+  display: flex;
+}
+
+.barra-adherencia-progreso {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+.barra-progreso-verde {
+  background-color: #2E8B57;
+}
+
+.barra-progreso-amarillo {
+  background-color: #D99A00;
+}
+
+.barra-progreso-rojo {
+  background-color: #C0392B;
+}
+
+/* Badges de Nivel de Riesgo Clínico */
+.badge-riesgo-bajo {
+  background-color: #E8F8F0;
+  color: #1E7E44;
+  border: 1px solid rgba(46, 139, 87, 0.2);
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-riesgo-moderado {
+  background-color: #FFF9E6;
+  color: #B27B00;
+  border: 1px solid rgba(217, 154, 0, 0.25);
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-riesgo-alto {
+  background-color: #FDE8E8;
+  color: #C0392B;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Chips de filtrado rápido */
+.chip-filtro {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-gris-borde);
+  color: var(--color-texto-secundario);
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.chip-filtro:hover {
+  background-color: var(--color-fondo-claro);
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.chip-filtro.active {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border-color: var(--color-primario);
+  box-shadow: 0 2px 8px rgba(15, 94, 99, 0.25);
+}
+
+/* ==========================================================================
+   ESTILOS PARA MÓDULO DE CITAS (citas.html)
+   ========================================================================== */
+
+.badge-tipo-cita {
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-tipo-presencial {
+  background-color: #EBF4F4;
+  color: #0F5E63;
+}
+
+.badge-tipo-teleconsulta {
+  background-color: #F3E8FD;
+  color: #8E44AD;
+}
+
+.badge-estado-programada {
+  background-color: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid rgba(3, 105, 161, 0.2);
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-estado-atendida {
+  background-color: #E8F8F0;
+  color: #1E7E44;
+  border: 1px solid rgba(46, 139, 87, 0.2);
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-estado-cancelada {
+  background-color: #FEE8E8;
+  color: #C0392B;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN (Para Reportes Médicos y Fichas)
+   ========================================================================== */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .sidebar-med,
+  .topbar-med,
+  .barra-herramientas,
+  .no-print,
+  .btn,
+  .btn-accion,
+  .pagination,
+  .modal-footer {
+    display: none !important;
+  }
+
+  .contenido-principal-con-sidebar {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .tarjeta-med,
+  .tarjeta-kpi {
+    box-shadow: none !important;
+    border: 1px solid #CCC !important;
+    page-break-inside: avoid;
+  }
+
+  .encabezado-impresion {
+    display: block !important;
+    border-bottom: 2px solid #0F5E63;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.encabezado-impresion {
+  display: none;
+}
+
